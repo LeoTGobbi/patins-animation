@@ -11,6 +11,16 @@ section.gallery {
 
 & header span {
   font: 500 var(--text-sm)/1.5 var(--ff-base);
+
+  @media (width <= 40rem) {
+    font-size: .75rem;
+  }
+}
+
+& header h2 {
+  @media (width <= 40rem){
+    font-size: 1.5rem;
+  }
 }
 
 & img {
@@ -27,7 +37,12 @@ section.gallery {
 
   gap: 2.5rem;
 
-  
+  @media (width <= 40rem) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+   
+  }
 }
 
  & figure {
@@ -120,4 +135,15 @@ section.gallery {
       opacity: 0;
       transform: translateY(100%);
   }
+}
+
+@media (width <= 40rem) {
+  & .content {
+  display: block;
+  
+
+  gap: 1.5rem;
+
+  
+}
 }

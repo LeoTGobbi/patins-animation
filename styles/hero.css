@@ -9,8 +9,14 @@ section.hero {
   justify-content: space-between;
   overflow: hidden;
 
+  
+
   & h1 {
     max-width: 40rem;
+
+    @media (width <= 40rem) {
+      max-width: 20rem;
+    }
   }
   
   & h1 div {
@@ -19,6 +25,10 @@ section.hero {
     height: 5rem;
     width: min-content;
     vertical-align: bottom;
+
+    @media (width <= 40rem) {
+      height: 2.5rem;
+    }
   }
   & h1 span:nth-child(1),
   & h1 span:nth-child(4) {
@@ -35,6 +45,8 @@ section.hero {
     display: block;
 
     animation: slideUp 5s 2s infinite ease;
+
+   
   }
 
   /* buttons */
@@ -53,8 +65,13 @@ section.hero {
       transition: scale 350ms;
 
       &.buy {
+        max-width: 17.75rem;
         padding: 1.5rem 3rem;
         background-color: var(--snitap-sun);
+      }
+
+      &.play {
+        max-width: 17.75rem;
       }
 
       &.play span {
@@ -89,6 +106,7 @@ section.hero {
       width: 100%;
       height: 100%;
       position: relative;
+      
     }
 
     & img {
@@ -107,6 +125,7 @@ section.hero {
 
     & img[src*="patins"] {
       z-index: 1;
+      width: 100%;
 
       transform: translateX(200%);
       animation: slideIn 3s ease forwards;
@@ -116,6 +135,7 @@ section.hero {
       max-width: 5.5rem;
       top: 30%;
       z-index: 0;
+      width: 100%;
 
       opacity: 0;
       transform: translateX(400%);
@@ -124,18 +144,20 @@ section.hero {
 
     & img[src*="stars-2"] {
       max-width: 2.5rem;
+      width: 100%;
       right: 0;
       bottom: 35%;
       z-index: 0;
       transform: translateX(400%);
       animation: slideIn 2.2s 800ms ease both;
+
+     
     }
 
 
   }
 
-  /* @media */
-  /* flex-direction: column-reverse; */
+  
 }
 
 @keyframes slideIn {
@@ -158,47 +180,59 @@ section.hero {
   /* radical static */
   0%, 22% {
     transform: translateY(0);
+    
   }
 
   /* divertida in */
   23% {
     transform: translateY(calc(-5rem - 15px));
+
+   
   }
 
   25% {
     transform: translateY(calc(-5rem + 10px));
+    
+    
   }
 
   27% {
     transform: translateY(calc(-5rem - 5px));
+    
   }
 
   29% {
     transform: translateY(calc(-5rem + 5px));
+   
   }
 
 
   /* divertida static */
   33%, 55% {
     transform: translateY(-5rem);
+   
   }
 
 /* saudável in */
 
   56% {
     transform: translateY(calc(-10rem - 15px));
+   
   }
 
   58% {
     transform: translateY(calc(-10rem + 10px));
+   
   }
 
   60% {
     transform: translateY(calc(-10rem - 5px));
+    
   }
 
   62% {
     transform: translateY(calc(-10rem + 5px));
+    
   }
 
 
@@ -206,27 +240,166 @@ section.hero {
 /* saudável static */
   66%, 88% {
     transform: translateY(-10rem);
+   
   }
 
   /* saudável in */
 
   90% {
     transform: translateY(calc(-15rem - 15px));
+    
   }
 
   92% {
     transform: translateY(calc(-15rem + 10px));
+   
   }
 
   94% {
     transform: translateY(calc(-15rem - 5px));
+   
   }
 
   96% {
     transform: translateY(calc(-15rem + 5px));
+     
   }
 
   100% {
     transform: translateY(-15rem);
+    
+  }
+
+
+  
+}
+
+
+@media (width <= 72rem) {
+    & section.hero{
+      display: flex;
+      flex-direction: column-reverse;
+      
+    }
+}
+
+
+@media (width <= 40rem) {
+  & .buttons {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2rem;
+  }
+
+  & .content {
+   margin-inline: auto;
+  }
+  
+}
+
+@media (width <= 22.5rem) {
+  & .content{
+    max-width: 19.5rem;
+    
+    margin-inline: auto;
+  }
+}
+
+@media (width <= 40rem) {
+  @keyframes slideUp {
+    
+  /* radical static */
+  0%, 22% {
+    transform: translateY(0);
+    
+  }
+
+  /* divertida in */
+  23% {
+    transform: translateY(calc(-2.5rem - 7.5px));
+
+   
+  }
+
+  25% {
+    transform: translateY(calc(-2.5rem + 5px));
+    
+    
+  }
+
+  27% {
+    transform: translateY(calc(-2.5rem - 2.5px));
+    
+  }
+
+  29% {
+    transform: translateY(calc(-2.5rem + 2.5px));
+   
+  }
+
+
+  /* divertida static */
+  33%, 55% {
+    transform: translateY(-2.5rem);
+   
+  }
+
+/* saudável in */
+
+  56% {
+    transform: translateY(calc(-5rem - 7.5px));
+   
+  }
+
+  58% {
+    transform: translateY(calc(-5rem + 5px));
+   
+  }
+
+  60% {
+    transform: translateY(calc(-5rem - 2.5px));
+    
+  }
+
+  62% {
+    transform: translateY(calc(-5rem + 2.5px));
+    
+  }
+
+
+
+/* saudável static */
+  66%, 88% {
+    transform: translateY(-5rem);
+   
+  }
+
+  /* saudável in */
+
+  90% {
+    transform: translateY(calc(-7.5rem - 7.55px));
+    
+  }
+
+  92% {
+    transform: translateY(calc(-7.5rem + 5px));
+   
+  }
+
+  94% {
+    transform: translateY(calc(-7.5rem - 2.5px));
+   
+  }
+
+  96% {
+    transform: translateY(calc(-7.5rem + 2.5px));
+     
+  }
+
+  100% {
+    transform: translateY(-7.5rem);
+    
+  }
   }
 }
